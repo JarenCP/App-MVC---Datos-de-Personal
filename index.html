@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App MVC - Datos de Personal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>App MVC - Datos de Personal</h1>
+    <p>Almacenamiento local con respaldo y carga en formato JSON</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Registrar Personal</h2>
+      <form id="personalForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cedula">CEDULA *</label>
+            <input type="text" id="cedula" name="cedula" maxlength="10" placeholder="Ej. 1201234567" required />
+          </div>
+
+          <div class="form-group">
+            <label for="ciudad">CIUDAD *</label>
+            <input type="text" id="ciudad" name="ciudad" placeholder="Ej. Babahoyo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">TELEFONO *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej. 0991234567" required />
+          </div>
+
+          <div class="form-group">
+            <label for="sexo">SEXO *</label>
+            <select id="sexo" name="sexo" required>
+              <option value="">Seleccione...</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="email">EMAIL *</label>
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fechanac">FECHANAC *</label>
+            <input type="date" id="fechanac" name="fechanac" required />
+          </div>
+
+          <div class="form-group">
+            <label for="salario">SALARIO *</label>
+            <input type="number" id="salario" name="salario" step="0.01" min="0" placeholder="Ej. 850.00" required />
+          </div>
+
+          <div class="form-group">
+            <label for="profesion">PROFESION *</label>
+            <input type="text" id="profesion" name="profesion" placeholder="Ej. Analista de Sistemas" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" id="btnLimpiar" class="btn btn-secondary">Limpiar</button>
+        </div>
+
+        <p id="mensajeEstado" class="mensaje-estado" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <div class="table-title-group">
+          <h2>Listado de Personal</h2>
+          <span id="contadorRegistros" class="badge">0 registros</span>
+        </div>
+
+        <div class="io-actions">
+          <button type="button" id="btnExportar" class="btn btn-outline">Exportar JSON</button>
+          <label for="inputImportar" class="btn btn-outline">Importar JSON</label>
+          <input type="file" id="inputImportar" accept=".json,application/json" hidden />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>CEDULA</th>
+              <th>CIUDAD</th>
+              <th>TELEFONO</th>
+              <th>SEXO</th>
+              <th>EMAIL</th>
+              <th>FECHANAC</th>
+              <th>SALARIO</th>
+              <th>PROFESION</th>
+              <th>ACCION</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPersonalBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
